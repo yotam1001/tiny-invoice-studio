@@ -1,0 +1,18 @@
+{
+  "name": "tiny-invoice-studio",
+  "version": "0.1.0",
+  "description": "A local-first browser invoice maker for freelancers.",
+  "private": false,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/dev-server.mjs",
+    "test": "node scripts/smoke-test.mjs"
+  },
+  "keywords": [
+    "invoice",
+    "freelance",
+    "local-first",
+    "static-site"
+  ]
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Tiny Invoice Studio is a local-first browser invoice maker for freelancers."
+    />
+    <title>Tiny Invoice Studio</title>
+    <link rel="icon" href="assets/brand-mark.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="app-shell">
+      <div class="brand">
+        <img src="assets/brand-mark.svg" alt="" width="40" height="40" />
+        <div>
+          <h1>Tiny Invoice Studio</h1>
+          <p>Local-first invoices for freelance work</p>
+        </div>
+      </div>
+      <div class="toolbar" aria-label="Invoice actions">
+        <button class="icon-button" type="button" data-action="new" title="New invoice">
+          <i data-lucide="file-plus-2" aria-hidden="true"></i>
+          <span class="sr-only">New invoice</span>
+        </button>
+        <button class="icon-button" type="button" data-action="save" title="Save draft">
+          <i data-lucide="save" aria-hidden="true"></i>
+          <span class="sr-only">Save draft</span>
+        </button>
+        <button class="icon-button" type="button" data-action="export" title="Export JSON">
+          <i data-lucide="download" aria-hidden="true"></i>
+          <span class="sr-only">Export JSON</span>
+        </button>
+        <label class="icon-button" title="Import JSON">
+          <i data-lucide="upload" aria-hidden="true"></i>
+          <span class="sr-only">Import JSON</span>
+          <input id="import-file" type="file" accept="application/json" />
+        </label>
+        <button class="primary-button" type="button" data-action="print">
+          <i data-lucide="printer" aria-hidden="true"></i>
+          Print
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="editor-panel" aria-label="Invoice editor">
+        <form id="invoice-form">
+          <div class="section-heading">
+            <h2>Invoice Details</h2>
+            <span id="save-state" role="status">Auto-saved locally</span>
+          </div>
+
+          <div class="form-grid compact">
+            <label>
+              Invoice #
+              <input name="invoiceNumber" autocomplete="off" />
+            </label>
+            <label>
+              Currency
+              <select name="currency">
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+                <option value="ILS">ILS</option>
+                <option value="CAD">CAD</option>
+                <option value="AUD">AUD</option>
+              </select>
+            </label>
+            <label>
+              Issue date
+              <input name="issueDate" type="date" />
+            </label>
+            <label>
+              Due date
+              <input name="dueDate" type="date" />
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Your business
+              <textarea name="sender" rows="5" placeholder="Name&#10;Email&#10;Address"></textarea>
+            </label>
+            <label>
+              Client
+              <textarea name="client" rows="5" placeholder="Client name&#10;Email&#10;Address"></textarea>
+            </label>
+          </div>
+
+          <div class="items-heading">
+            <h2>Line Items</h2>
+            <button class="text-button" type="button" data-action="add-item">
+              <i data-lucide="plus" aria-hidden="true"></i>
+              Item
+            </button>
+          </div>
+          <div class="items-table" role="table" aria-label="Invoice line items">
+            <div class="item-row item-head" role="row">
+              <span>Description</span>
+              <span>Qty</span>
+              <span>Rate</span>
+              <span>Total</span>
+              <span></span>
+            </div>
+            <div id="items-list"></div>
+          </div>
+
+          <div class="form-grid compact">
+            <label>
+              Tax %
+              <input name="taxRate" type="number" min="0" max="100" step="0.01" inputmode="decimal" />
+            </label>
+            <label>
+              Discount
+              <input name="discount" type="number" min="0" step="0.01" inputmode="decimal" />
+            </label>
+          </div>
+
+          <label>
+            Notes
+            <textarea
+              name="notes"
+              rows="4"
+              placeholder="Payment details, thank-you note, or project terms"
+            ></textarea>
+          </label>
+        </form>
+
+        <aside class="drafts" aria-label="Saved drafts">
+          <div class="section-heading">
+            <h2>Drafts</h2>
+            <button class="text-button danger" type="button" data-action="clear-drafts">
+              <i data-lucide="trash-2" aria-hidden="true"></i>
+              Clear
+            </button>
+          </div>
+          <div id="drafts-list" class="draft-list"></div>
+        </aside>
+      </section>
+
+      <section class="preview-panel" aria-label="Invoice preview">
+        <article id="invoice-preview" class="invoice-paper"></article>
+      </section>
+    </main>
+  </body>
+</html>
