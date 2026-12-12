@@ -1,5 +1,7 @@
 # Tiny Invoice Studio
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/yotam1001)
+
 Tiny Invoice Studio is a browser-based invoice maker for freelancers. It runs as a static site, stores invoice drafts in `localStorage`, imports and exports JSON, and prints a clean invoice without the editor chrome.
 
 ## Features
